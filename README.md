@@ -1,8 +1,6 @@
-A backend API for keeping track of the jobs you've applied to. You add an application, move its status along as things happen (applied, interviewing, and so on), and look things up by the company when you need to.
+A backend API for keeping track of the jobs you've applied to. You add an application, move its status along as things happen (applied, interviewing, and so on), and look things up by the company when you need to. It's deployed, so you can actually try it instead of just reading about it.
 
-I built it while teaching myself backend development. It's deployed, so you can actually try it instead of just reading about it.
-
-[!WARNING] PLEASE READ THIS BEFORE YOU TRY IT!!!
+[WARNING!] PLEASE READ THIS BEFORE YOU TRY IT!!!
 
 This is a demo running on free hosting, and I'm still changing things. So:
 - Don't enter anything sensitive. No ID numbers, phone numbers, home addresses, or private details about an employer or an interview. Made-up or low-stakes job info is perfect.
@@ -105,9 +103,6 @@ A FEW DECISIONS I MADE
 Cached lists expire after 60 seconds and are cleared whenever an application changes, so you don't see stale data after an edit.
 The tests run against a separate database and Redis, because they drop tables and flush the cache. I didn't want that anywhere near real data.
 /health exists only for Render and the uptime monitor. It answers right away without calling anything else.
-
-WHAT'S NEXT
-A frontend, so you don't need Swagger to use it
  
 WHO MADE THIS
 Built by Peculiar Faremi (@Peculiar-Faremi). If you've tried the app and have thoughts, open an issue on this repo or message me.
