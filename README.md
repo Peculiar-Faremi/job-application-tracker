@@ -28,6 +28,7 @@ WHAT IT DOES
 - Delete an application.
 - Company names get cleaned up on the way in (extra spaces trimmed, Title Case), so " acme ltd " and "Acme Ltd" end up the same.
 - Repeated reads are served from a Redis cache, and requests are rate limited so one person can't hammer the API.
+- Rate limits: reads allow 60 requests per user per 60 seconds, and writes (create, update, delete) allow 30 requests per user per 60 seconds. Signup and login are limited per IP address.
 
 BUILT WITH
 FastAPI, SQLAlchemy, Alembic for migrations, Pydantic, PostgreSQL, Redis, JWT auth, pytest, Docker, GitHub Actions, Prisma for database hosting and Render for hosting.
@@ -42,7 +43,6 @@ PATCH	/applications/{id}/status	Change the status of an application
 There are also routes for registering, logging in and deleting. Everything is listed in /docs, which is always more up to date than this table.
 
 Example body for creating an application:
-
 json
 {
   "job_title": "Backend Developer",
@@ -53,7 +53,6 @@ job_link, source, custom_source and status are optional. If you leave out the st
 
 Run it on your own machine
 You'll need Python, a PostgreSQL database, and a Redis server. The quickest Redis is Docker:
-
 bash
 docker run -p 6379:6379 redis
 Then:

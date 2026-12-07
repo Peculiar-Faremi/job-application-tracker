@@ -11,11 +11,23 @@ def limit_requests(current_user: models.User = Depends(oauth2.get_current_user))
     if request_count == 1:
         r.expire(redis_key, 60)
         
-    # If they made more than 5 requests, block them!
-    if request_count > 5:
+    # If they made more than 60 requests, block them!
+    if request_count > 60:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Too many requests."
+        )
+def limit_write_requests(current_user: models.User = Depends(oauth2.get_current_user)):
+    redis_key = f"rate_limit:write:user:{current_user.id}"
+    request_count = r.incr(redis_key)
+
+    if request_count == 1:
+        r.expire(redis_key, 60)
+
+    if request_count > 30:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many write requests."
         )
   
 
@@ -35,4 +47,19 @@ def limit_login_by_ip(request: Request):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="Too many login attempts from this IP. Try again in 60 seconds."
+        )
+
+def limit_signup_by_ip(request: Request):
+    forwarded = request.headers.get("x-forwarded-for")
+    ip = forwarded.split(",")[0].strip() if forwarded else request.client.host
+    redis_key = f"rate_limit:signup:ip:{ip}"
+    request_count = r.incr(redis_key)
+
+    if request_count == 1:
+        r.expire(redis_key, 60)
+
+    if request_count > 5:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many signup attempts."
         )
